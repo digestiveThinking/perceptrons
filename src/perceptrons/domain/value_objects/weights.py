@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from dataclasses import dataclass
 
 
@@ -10,3 +11,6 @@ class Weights:
 
     def __getitem__(self, index: int) -> float:
         return self.values[index]
+
+    def __iter__(self) -> Iterator[float]:
+        return iter(self.values)
