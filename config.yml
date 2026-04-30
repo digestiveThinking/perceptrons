@@ -1,0 +1,39 @@
+project:
+  name: "perceptrons"
+  description: "Mini-framework de estudio/enseñanza de fundamentos de IA basado en redes neuronales, desde el perceptrón clásico hasta retropropagación, modelado con POO (cada nodo es un perceptrón con entradas y salidas)."
+  mode: fast
+
+delivery:
+  audience: technical
+  language: es
+
+domains:
+  - id: core
+    profile: python-core
+    root: src/
+    active: true
+    test_command: "pytest -q"
+    lint_command: "ruff check ."
+    typecheck_command: "mypy ."
+    pre_commit: true
+
+  - id: ui
+    profile: python-textual
+    root: ui/
+    active: true
+    test_command: "pytest -q"
+    lint_command: "ruff check ."
+    typecheck_command: "mypy ."
+    pre_commit: true
+
+domain_dependencies:
+  - dependent: ui
+    depends_on: core
+    reason: "La UI implementa el puerto IRenderer definido en el dominio y consume los casos de uso de core"
+
+principles:
+  tdd: true
+  tpp: true
+  dry_rule_of_three: true
+  ddd: true
+  no_primitives_in_domain: true
