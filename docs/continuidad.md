@@ -3,8 +3,8 @@
 ## Estado actual del repo
 
 **Rama activa**: `feat/perceptrons/core`
-**Tests**: 54 pasando, 0 fallos
-**Último commit**: `feat: add mse loss service`
+**Tests**: 70 pasando, 0 fallos
+**Último commit**: `feat: add ConsoleRenderer and public API exports`
 
 **Rama en limbo**: `feat/perceptrons/kata1`
 Contiene `GradientDescent` use case (generador) + primera versión de
@@ -25,35 +25,29 @@ Contiene `GradientDescent` use case (generador) + primera versión de
 | 6 | `BackpropPerceptron` (sigmoid, compute_delta, apply_delta) | ✅ |
 | 7 | `Layer` (colección de BackpropPerceptrons) | ✅ |
 | 8 | `mse()` loss service | ✅ |
+| 9 | `train_network` use case (forward + backward + chain rule) | ✅ |
+| 10 | `ConsoleRenderer` + exports públicos (`__init__.py`) | ✅ |
 
 ---
 
 ## Lo que viene — próximo paso concreto
 
-**Phase 9: TrainNetwork** (`src/perceptrons/application/use_cases/train_network.py`)
+**Phase 11: Katas package** — merge de `feat/perceptrons/kata1`
 
-Es la pieza que orquesta todo lo anterior. Sin ella, `BackpropPerceptron`
-y `Layer` son mudos. Con ella, la red resuelve XOR — el problema que mató
-el primer invierno de la IA y que Rosenblatt no pudo resolver.
+Esa rama tiene el `GradientDescent` use case (generador Python: `steps()`)
+y la primera versión de `arco_pedagogico.md`. El merge trae todo eso a core.
 
-El flujo que debe implementar:
+Pasos concretos:
+1. `git merge feat/perceptrons/kata1` desde `feat/perceptrons/core`
+2. Resolver conflictos (si los hay) con `train_network` / `arco_pedagogico`
+3. Implementar `src/perceptrons/katas/gradient_descent.py` — facade student-facing:
+   `from perceptrons.katas import GradientDescent` es el único import que necesita un alumno
+4. Añadir `NullRenderer` como default en el facade
+5. Exponer `run(max_steps)` en el facade
+6. Actualizar `arco_pedagogico.md` con las fases 9 y 10
 
-```
-1. Forward pass: encadenar layer.forward() por todas las capas
-2. Error en salida: mse(output, target)
-3. Backward pass: propagar deltas de salida → capas ocultas (regla de la cadena)
-4. apply_delta en cada neurona de cada capa (de atrás hacia adelante)
-5. Llamar renderer.on_epoch_end(epoch, loss) por cada época
-6. Llamar renderer.on_training_complete() al terminar
-```
-
-El test de integración clave: **XOR converge**. Con 2 neuronas en capa oculta
-y 1 en salida, tras ~2000 épocas, loss < 0.01 en los 4 casos de XOR.
-
-Después de TrainNetwork:
-- Phase 10: `ConsoleRenderer` + exports públicos (`src/perceptrons/__init__.py`)
-- Luego: `/execute perceptrons/ui` (Textual TUI)
-- Luego: Phase 11 — merge `feat/perceptrons/kata1` + facade katas
+Después de Phase 11:
+- `/execute perceptrons/ui` (Textual TUI — consume `train_network` y `GradientDescent`)
 
 ---
 
@@ -75,6 +69,10 @@ o conceptual. El arco va de 1943 a 2012.
 - NumPy permitido solo en katas/application layer. Domain: zero imports externos.
 - Renderer Option A: `on_step()` síncrono. Textual lo hace no-bloqueante
   internamente con `post_message()`.
+- `train_network` guarda todas las activaciones intermedias (`layer_outputs`).
+  Razón: el backward pass las necesita. Es el coste de memoria de backprop —
+  la lección es visible. El trade-off (memoria vs recompute) es análogo a
+  gradient checkpointing.
 
 **Werbos (1974)** describió backprop antes que Rumelhart, Hinton y Williams (1986).
 Estos son redescubridores e implementadores en el momento correcto.
@@ -88,9 +86,9 @@ Cuando se haga el merge, revisar que esta atribución se mantiene.
 
 ---
 
-## Cómo reanudar mañana
+## Cómo reanudar
 
 1. Leer este fichero.
 2. Confirmar rama activa: `git branch` → debe ser `feat/perceptrons/core`
 3. Confirmar tests verdes: `uv run pytest -q`
-4. Arrancar con `/execute perceptrons/core` y decirle que continúe en Phase 9 (TrainNetwork).
+4. Arrancar con `/execute perceptrons/core` y decirle que continúe en Phase 11 (merge kata1 + facade katas).
