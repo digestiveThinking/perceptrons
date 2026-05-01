@@ -9,8 +9,8 @@ def test_rosenblatt_is_exported() -> None:
     assert hasattr(perceptrons, "RosenblattPerceptron")
 
 
-def test_backprop_perceptron_is_exported() -> None:
-    assert hasattr(perceptrons, "BackpropPerceptron")
+def test_werbos_perceptron_is_exported() -> None:
+    assert hasattr(perceptrons, "WerbosPerceptron")
 
 
 def test_layer_is_exported() -> None:

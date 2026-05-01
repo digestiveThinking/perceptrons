@@ -7,7 +7,7 @@ class Perceptron(ABC):
     """Base class for all neuron types in the historical progression.
 
     Uses ABC (not Protocol) because McCullochPittsNeuron, RosenblattPerceptron
-    and BackpropPerceptron ARE perceptrons — an identity relationship, not a
+    and WerbosPerceptron ARE perceptrons — an identity relationship, not a
     structural one. ABC enforces the contract at class-definition time:
     forgetting to implement forward() raises TypeError immediately, not later
     at the call site.

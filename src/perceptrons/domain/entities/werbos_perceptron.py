@@ -5,7 +5,7 @@ from perceptrons.domain.value_objects.activation import ActivationFunction, sigm
 from perceptrons.domain.value_objects.weights import Weights
 
 
-class BackpropPerceptron(Perceptron):
+class WerbosPerceptron(Perceptron):
     """A neuron that participates in backpropagation training.
 
     Unlike Rosenblatt's perceptron, this neuron cannot train itself in
